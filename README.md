@@ -32,4 +32,4 @@ El núcleo del sistema toma decisiones eficientes de almacenamiento según la ne
 
 1. Clona este repositorio:
    ```bash
-   git clone [https://github.com/polancox999-glitch/Examen-Final-Proyecto-Pkmon-.git clone https://github.com/polancox999-glitch/Examen-Final-Proyecto-Pkmon-.git
+   git clone https://github.com/MoisesRAlvarez/Examen-Final-Proyecto-Pkmon-.git
