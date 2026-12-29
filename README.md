@@ -1,35 +1,46 @@
-READNE.md
+# Simulador de combates Pokémon por turnos
 
-# ⚡ Pokémon Battle Engine - OOP & Data Structures
+Aplicación de consola en C# y .NET 10 desarrollada como proyecto académico en el ITLA. El jugador elige uno de seis Pokémon para enfrentarse a Rattata y decide en cada turno si quiere atacar, usar un objeto o rendirse.
 
-Un motor de combate por turnos basado en la popular franquicia, desarrollado en C# para consola. Más que un juego, este proyecto es una demostración técnica de arquitectura de software, gestión de memoria y aplicación práctica de estructuras de datos fundamentales.
+## Compilación y ejecución
 
-Desarrollado como parte de mi formación en Inteligencia Artificial en el ITLA, buscando siempre aplicar estándares de la industria en cada línea de código.
+Instala el [SDK de .NET 10](https://dotnet.microsoft.com/es-es/download/dotnet/10.0) y ejecuta estos comandos en una terminal con Git disponible.
 
-## 🎯 Objetivo del Proyecto
+```bash
+git clone https://github.com/MoisesRAlvarez/Examen-Final-Proyecto-Pkmon-.git
+cd Examen-Final-Proyecto-Pkmon-
+dotnet build
+dotnet run --no-build
+```
 
-El propósito principal de este repositorio es demostrar el dominio de:
-- **Programación Orientada a Objetos (POO):** Encapsulamiento, herencia y polimorfismo.
-- **Estructuras de Datos:** Implementación estratégica de memoria dinámica.
-- **Principios SOLID:** Específicamente el Principio de Responsabilidad Única (SRP) mediante la separación de la lógica de combate, la gestión de la UI y los modelos de datos.
-- **Clean Code:** Uso de enumeradores (Enums), delegados (`Action`), consultas LINQ y nombres de variables autodescriptivos sin "Magic Strings".
+## Cómo jugar
 
-## 🏗️ Arquitectura y Estructuras de Datos Aplicadas
+Escribe el número de una opción y pulsa **Enter**.
 
-El núcleo del sistema toma decisiones eficientes de almacenamiento según la necesidad computacional:
+| Menú principal | Acción |
+| --- | --- |
+| 1. Nuevo Combate | Selecciona un Pokémon del equipo para iniciar el combate. |
+| 2. Ver Equipo | Consulta los puntos de salud (HP), la energía y los movimientos de cada Pokémon. |
+| 3. Inventario | Revisa los objetos disponibles y sus efectos. Puedes usarlos durante el combate. |
+| 4. Historial de comandos | Muestra hasta diez comandos recientes de la sesión. |
+| 0. Salir | Cierra la aplicación. |
 
-* **`Queue<T>` (FIFO):** Utilizado en el `GestorCombate` para procesar el orden de los turnos basado en la velocidad (Priority Queue) y para registrar el historial secuencial del combate (Battle Log).
-* **`Stack<T>` (LIFO):** Implementado para la navegación de menús anidados y para el sistema de "Deshacer" (Undo) de comandos, permitiendo revertir el estado del sistema de forma eficiente.
-* **`List<T>` con LINQ:** Maneja el equipo del jugador y el inventario. Expuesto de forma segura mediante `IReadOnlyCollection` para evitar mutaciones no deseadas desde clases externas.
+Para probar un combate, elige **1 → 1 → 1 → 1** en los menús sucesivos. Pikachu usará Impactrueno contra Rattata. El registro mostrará el daño y los efectos del movimiento.
 
-## 🛠️ Tecnologías y Herramientas
+### Reglas del combate
 
-* **Lenguaje:** C# (.NET)
-* **Entorno de Desarrollo:** Visual Studio Code (VS Code)
-* **Paradigmas:** OOP, Event-Driven CLI
+- Al atacar, la velocidad determina quién actúa primero. En caso de empate empieza el jugador. Si un Pokémon alcanza al menos el doble de velocidad que su rival, puede actuar dos veces antes de la respuesta.
+- Los movimientos consumen energía. Al finalizar cada turno, ambos participantes recuperan hasta 8 puntos de energía.
+- Las pociones recuperan HP, el éter restaura energía y el antídoto elimina el estado alterado.
+- El combate termina cuando uno de los participantes se queda sin HP. **Rendirse deja al Pokémon elegido con 0 HP**. El equipo conserva sus cambios entre combates de la misma sesión.
 
-## 🚀 Cómo ejecutarlo localmente
+## Organización del código
 
-1. Clona este repositorio:
-   ```bash
-   git clone https://github.com/MoisesRAlvarez/Examen-Final-Proyecto-Pkmon-.git
+| Ruta | Responsabilidad |
+| --- | --- |
+| `Program.cs` | Crea el entrenador y arranca el menú. |
+| `Models/` | Define el equipo, los Pokémon, los movimientos, los objetos y los datos iniciales. |
+| `Combat/` | `MotorCombate` resuelve ataques, objetos y fin de turno. `GestorCombate` registra eventos y procesa efectos temporales. |
+| `UI/` | `Menu` gestiona la entrada y salida de consola. `HistorialAcciones` conserva los comandos de la sesión. |
+
+La navegación utiliza una pila (`Stack<string>`) para volver al menú anterior. El registro del combate y los efectos temporales usan colas (`Queue<T>`). El equipo y el inventario se almacenan en listas (`List<T>`).
